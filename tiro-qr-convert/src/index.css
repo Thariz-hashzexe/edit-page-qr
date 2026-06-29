@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #070a14;
+  --surface: rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #eef0f8;
+  --muted: rgba(238, 240, 248, 0.45);
+  --accent: #7c6ff7;
+  --accent2: #4facfe;
+  --green: #22d3a0;
+  --red: #f43f5e;
+  --r: 16px;
+  --rs: 10px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+}
+
+.orbs {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(130px);
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+.o1 { width: 640px; height: 640px; background: #7c6ff7; top: -220px; left: -120px; opacity: .12; }
+.o2 { width: 520px; height: 520px; background: #4facfe; top: 35%; right: -160px; opacity: .10; animation-delay: -6s; }
+.o3 { width: 420px; height: 420px; background: #22d3a0; bottom: -120px; left: 32%; opacity: .09; animation-delay: -12s; }
+
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(35px, 28px) scale(1.06); }
+}
+
+/* Custom UI Components from user request */
+.drop-zone {
+  background: var(--surface);
+  border: 2px dashed var(--border);
+  border-radius: 24px;
+  transition: border-color .25s, background .25s, transform .2s;
+}
+
+.drop-zone:hover {
+  border-color: var(--accent);
+  background: rgba(124, 111, 247, 0.05);
+}
+
+.ring-anim {
+  animation: spin .75s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.shimmer-anim::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60px;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4));
+  animation: shimmer 1.4s ease infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+.qr-scan-anim::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent2), transparent);
+  animation: scan 2.6s ease infinite;
+}
+
+@keyframes scan {
+  0% { opacity: 0; transform: scaleX(0); }
+  50% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(0); }
+}

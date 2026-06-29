@@ -1,0 +1,6 @@
+{
+  "name": "TiRo QR Convert",
+  "description": "A browser-native video converter with secure QR code based mobile downloading.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
